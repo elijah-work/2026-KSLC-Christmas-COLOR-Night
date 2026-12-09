@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>掃羅的故事 場景簡報</title>
+<meta name="claude:search" content="Ten full-screen animated background scenes for a church Christmas play about Saul and Paul: a night sky, a study, a street, a priest's house, a desert road with a sign, night and day interiors, a table with bread, a synagogue and a manger silhouette. The operator steps through scenes with the arrow keys, can black out the screen, and goes fullscreen for a projector. Also called a stage backdrop slideshow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+/* 舞台簡報：黑底 16:9 舞台，每場一幅動態背景；操作列只給後台看 */
+:root{--ink:#07080d;--hud:#12141c;--hud-line:#2a2e3c;--text:#eef0f6;--dim:#9aa0b4;--gold:#e8b84f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);overflow:hidden;font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--text)}
+#stage{position:absolute;left:50%;top:50%;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);transform:translate(-50%,-50%);overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.scene.active{opacity:1}
+.scene svg{width:100%;height:100%;display:block}
+.scene:not(.active) *{animation-play-state:paused!important}
+#blackout{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .7s ease;pointer-events:none;z-index:5}
+#blackout.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 質感：慢速鏡頭漂移、底片顆粒、柔光 */
+.scene.active svg{animation:drift 36s ease-in-out infinite alternate;transform-origin:50% 55%}
+#sc9.active svg{animation:none}
+@keyframes drift{0%{transform:scale(1.0) translate(0,0)}100%{transform:scale(1.045) translate(-.6%,-.4%)}}
+#grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+#grain svg{width:100%;height:100%}
+.smoke{transform-box:fill-box;transform-origin:50% 100%;animation:smoke 6s ease-out infinite;opacity:0}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.26}100%{opacity:0;transform:translate(var(--sx,20px),-170px) scale(1.7)}}
+.bird{animation:bird linear infinite}
+@keyframes bird{0%{transform:translate(-120px,0)}100%{transform:translate(2100px,-120px)}}
+.flap{transform-box:fill-box;transform-origin:50% 50%;animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{0%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.roll{animation:roll 22s linear infinite}
+@keyframes roll{0%{transform:translate(-200px,0) rotate(0)}100%{transform:translate(2200px,0) rotate(1080deg)}}
+.shoot{animation:shoot 11s ease-in infinite;opacity:0}
+@keyframes shoot{0%,70%{opacity:0;transform:translate(0,0)}72%{opacity:1}82%{opacity:0;transform:translate(420px,210px)}100%{opacity:0}}
+.drift-r{animation:driftr 60s linear infinite}
+@keyframes driftr{0%{transform:translateX(-80px)}100%{transform:translateX(80px)}}
+/* 共用動畫 */
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .9s ease-in-out infinite alternate}
+.flame.f2{animation-duration:.6s;animation-delay:-.3s}
+@keyframes flame{0%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.1) skewX(-4deg)}60%{transform:scale(1.06,.94) skewX(3deg)}100%{transform:scale(.97,1.06) skewX(-2deg)}}
+.glow{transform-box:fill-box;transform-origin:50% 50%;animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{0%{opacity:.7;transform:scale(.96)}100%{opacity:1;transform:scale(1.05)}}
+.breathe{animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{0%{opacity:.5}100%{opacity:1}}
+.mote{animation:mote linear infinite;opacity:0}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.85}85%{opacity:.7}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{0%{transform:rotate(-1.6deg) skewX(-1deg)}100%{transform:rotate(1.6deg) skewX(1deg)}}
+.cloud{animation:cloud linear infinite}
+@keyframes cloud{0%{transform:translateX(-500px)}100%{transform:translateX(2500px)}}
+/* 序：微光慢慢亮起 */
+#sc0 .orb{transform-box:fill-box;transform-origin:50% 50%;animation:orb 6s ease-in-out infinite alternate}
+@keyframes orb{0%{opacity:.55;transform:scale(.9)}100%{opacity:1;transform:scale(1.08)}}
+#sc0 .intro{animation:intro 1.2s ease-out both}
+@keyframes intro{0%{opacity:.35}100%{opacity:1}}
+/* 場六：光慢慢變亮 */
+#sc6 .dawn{animation:dawn 24s ease-out both}
+@keyframes dawn{0%{opacity:.12}100%{opacity:.9}}
+/* 場四：木牌 */
+#sc4 .sign{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+#sc4.step2 .sign{opacity:1;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{0%{opacity:0;transform:translateY(60px) scale(.7)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#sc4 .board{transform-box:fill-box;transform-origin:50% 0;animation:boardSway 4.5s ease-in-out infinite alternate}
+@keyframes boardSway{0%{transform:rotate(-1.2deg)}100%{transform:rotate(1.2deg)}}
+.heat{filter:url(#heat4)}
+/* 場九：緩慢推近、星光轉動 */
+#sc9 .kb{transform-box:view-box;transform-origin:960px 620px;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.06)}}
+#sc9 .rays{transform-box:fill-box;transform-origin:50% 50%;animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#sc9 .starpulse{transform-box:fill-box;transform-origin:50% 50%;animation:starpulse 3.2s ease-in-out infinite alternate}
+@keyframes starpulse{0%{opacity:.8;transform:scale(.94)}100%{opacity:1;transform:scale(1.08)}}
+/* 操作列 */
+#hud{position:fixed;left:14px;bottom:14px;z-index:20;display:flex;flex-direction:column;gap:8px;max-width:min(560px,calc(100vw - 28px));transition:opacity .5s}
+#hud.hide{opacity:0;pointer-events:none}
+.pill{background:rgba(18,20,28,.92);border:1px solid var(--hud-line);border-radius:12px;padding:10px 12px;backdrop-filter:blur(6px)}
+#label{font-size:15px;font-weight:500;line-height:1.4}
+#label small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+#dots{display:flex;gap:6px;margin-top:8px}
+#dots button{width:22px;height:8px;border-radius:4px;border:0;background:#3a3f52;cursor:pointer}
+#dots button.on{background:var(--gold)}
+#dots button:focus-visible,.btns button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns button{background:#1d2030;color:var(--text);border:1px solid var(--hud-line);border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.btns button:hover{background:#262a3e}
+#keys{font-size:12px;color:var(--dim);line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- 共用定義 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd68a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff9f45" stop-opacity=".38"/><stop offset="1" stop-color="#ff9f45" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>
+    <radialGradient id="softWhite"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <filter id="heat4" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.05" numOctaves="1" seed="3" result="n"><animate attributeName="baseFrequency" values="0.004 0.05;0.006 0.07;0.004 0.05" dur="7s" repeatCount="indefinite"/></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="12"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="stage">
+
+<!-- 序：夜空，一道微光 -->
+<section class="scene active" id="sc0" data-name="序">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g0" cx=".5" cy=".46" r=".75"><stop offset="0" stop-color="#1c2b52"/><stop offset=".55" stop-color="#0b1228"/><stop offset="1" stop-color="#03050c"/></radialGradient>
+    <linearGradient id="beam0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity="0"/><stop offset=".6" stop-color="#fff2c8" stop-opacity=".22"/><stop offset="1" stop-color="#fff2c8" stop-opacity=".05"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g0)"/>
+  <g data-stars="170" data-y="0,820"></g>
+  <ellipse cx="960" cy="900" rx="900" ry="160" fill="#2a3f7a" opacity=".22"/>
+  <path d="M0 930C200 880 380 910 560 880S900 900 1100 870 1500 900 1920 860V1080H0Z" fill="#0a1020"/>
+  <g fill="#070b17"><rect x="1280" y="840" width="60" height="50"/><rect x="1350" y="820" width="46" height="70"/><path d="M1280 840Q1310 800 1340 840Z"/><rect x="1410" y="850" width="80" height="40"/><path d="M1420 850Q1450 810 1480 850Z"/><rect x="1500" y="835" width="46" height="55"/><rect x="1370" y="790" width="5" height="30"/></g>
+  <path d="M0 1080V960C260 900 420 940 640 900S1040 930 1280 890 1700 930 1920 880V1080Z" fill="#05070f"/>
+  <g class="shoot"><line x1="320" y1="140" x2="250" y2="105" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="324" cy="142" r="4" fill="#fff"/></g>
+  <g class="intro">
+    <polygon points="930,0 990,0 1130,1000 790,1000" fill="url(#beam0)" class="breathe"/>
+    <circle class="orb" cx="960" cy="470" r="300" fill="url(#softWhite)" opacity=".55"/>
+    <circle class="orb" cx="960" cy="470" r="14" fill="#fffbe6"/>
+  </g>
+  <g data-motes="26" data-x="780,1140" data-y="300,900" data-color="#fff3cf" data-dy="-160"></g>
+</svg>
+</section>
+
+<!-- 場一：耶路撒冷書房 -->
+<section class="scene" id="sc1" data-name="場一">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5c3b"/><stop offset="1" stop-color="#47311f"/></linearGradient>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3b6b"/><stop offset=".55" stop-color="#e48c54"/><stop offset="1" stop-color="#f7c47c"/></linearGradient>
+    <linearGradient id="beam1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".38"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></linearGradient>
+    <clipPath id="win1"><path d="M1180 760V430A190 190 0 0 1 1560 430V760Z"/></clipPath>
+    <pattern id="scr1" x="140" y="220" width="100" height="150" patternUnits="userSpaceOnUse">
+      <ellipse cx="50" cy="100" rx="30" ry="30" fill="#d8c28c" stroke="#a88b52" stroke-width="4"/>
+      <circle cx="50" cy="100" r="13" fill="none" stroke="#a88b52" stroke-width="4"/>
+      <rect x="20" y="64" width="60" height="8" rx="4" fill="#b03a2e" opacity=".8"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#w1)"/>
+  <g stroke="#2a1c10" stroke-opacity=".28" stroke-width="3" fill="none">
+    <path d="M0 160H1920M0 300H1920M0 440H1920M0 580H1920M0 720H1920"/>
+    <path d="M240 20V160M720 20V160M1300 20V160M1700 20V160M120 160V300M520 160V300M1000 160V300M1500 160V300M1840 160V300M300 300V440M800 300V440M1240 300V440M1680 300V440M100 440V580M560 440V580M1060 440V580M1500 440V580M1840 440V580M260 580V720M760 580V720M1300 580V720M1720 580V720"/>
+  </g>
+  <!-- 窗外黃昏的耶路撒冷 -->
+  <g clip-path="url(#win1)">
+    <rect x="1180" y="230" width="380" height="540" fill="url(#sky1)"/>
+    <circle cx="1400" cy="600" r="64" fill="#ffe7b0" opacity=".9"/>
+    <path d="M1180 760V650H1230V610H1270V650H1320V600Q1345 550 1370 600V650H1420V620H1470V660H1500V570H1515V548H1530V570H1545V660H1560V760Z" fill="#3a2630"/>
+    <g class="mote" style="--dx:-120px;--dy:-40px;animation-duration:16s"><path d="M1500 380q10-10 20 0q10-10 20 0" stroke="#2a1b25" stroke-width="3" fill="none"/></g>
+  </g>
+  <path d="M1180 760V430A190 190 0 0 1 1560 430V760" stroke="#2b1d10" stroke-width="24" fill="none"/>
+  <path d="M1370 240V760M1180 520H1560" stroke="#2b1d10" stroke-width="12"/>
+  <rect x="1150" y="758" width="440" height="32" fill="#33231a"/>
+  <!-- 書架與卷軸 -->
+  <rect x="140" y="220" width="500" height="600" fill="#3a2716"/>
+  <rect x="150" y="230" width="480" height="580" fill="url(#scr1)"/>
+  <path d="M140 370H640M140 520H640M140 670H640M140 220H640M140 820H640" stroke="#241608" stroke-width="12"/>
+  <rect x="140" y="220" width="500" height="600" fill="none" stroke="#241608" stroke-width="14"/>
+  <!-- 窗光 -->
+  <polygon points="1200,780 1540,780 1180,1080 520,1080" fill="url(#beam1)" class="breathe"/>
+  <g data-motes="34" data-x="700,1500" data-y="520,1040" data-color="#ffe3b0" data-dy="-120"></g>
+  <!-- 地板 -->
+  <path d="M0 820H1920V1080H0Z" fill="#3a2819"/>
+  <path d="M0 820H1920M0 910H1920M0 1000H1920" stroke="#1d1209" stroke-opacity=".5" stroke-width="6"/>
+  <g data-lamp="830,500,1.1"></g>
+  <path d="M810 560H850V640H810Z" fill="#2a1b10"/>
+  <!-- 前景書桌 -->
+  <rect x="560" y="880" width="900" height="34" rx="6" fill="#4a3220"/>
+  <rect x="590" y="914" width="30" height="170" fill="#33231a"/><rect x="1400" y="914" width="30" height="170" fill="#33231a"/>
+  <rect x="640" y="850" width="360" height="30" rx="15" fill="#dcc896" stroke="#a88b52" stroke-width="4"/>
+  <ellipse cx="640" cy="865" rx="16" ry="15" fill="#e8d6a6" stroke="#a88b52" stroke-width="4"/><ellipse cx="1000" cy="865" rx="16" ry="15" fill="#e8d6a6" stroke="#a88b52" stroke-width="4"/>
+  <rect x="1040" y="846" width="260" height="34" rx="17" fill="#d4bf8a" stroke="#a88b52" stroke-width="4"/>
+  <path d="M1320 868L1440 820" stroke="#6b4a2a" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="880" cy="808" rx="40" ry="14" fill="#2a1b10"/><rect x="850" y="808" width="60" height="42" fill="#3a2716"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
+</section>
+
+<!-- 場二：街頭 -->
+<section class="scene" id="sc2" data-name="場二">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68b4ea"/><stop offset=".7" stop-color="#cfe8f6"/><stop offset="1" stop-color="#f8ebcf"/></linearGradient>
+    <linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b17c"/><stop offset="1" stop-color="#a77f4c"/></linearGradient>
+    <pattern id="aw2" width="90" height="10" patternUnits="userSpaceOnUse"><rect width="45" height="10" fill="#b5532f"/><rect x="45" width="45" height="10" fill="#f2e2c0"/></pattern>
+    <radialGradient id="sun2"><stop offset="0" stop-color="#fff9dc" stop-opacity="1"/><stop offset=".25" stop-color="#fff2b8" stop-opacity=".6"/><stop offset="1" stop-color="#fff2b8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky2)"/>
+  <circle cx="1540" cy="180" r="380" fill="url(#sun2)"/>
+  <g class="cloud" style="animation-duration:110s;animation-delay:-30s"><ellipse cx="300" cy="170" rx="150" ry="36" fill="#fff" opacity=".85"/><ellipse cx="400" cy="150" rx="100" ry="40" fill="#fff" opacity=".9"/><ellipse cx="220" cy="160" rx="90" ry="30" fill="#fff" opacity=".85"/></g>
+  <g class="cloud" style="animation-duration:150s;animation-delay:-90s"><ellipse cx="900" cy="250" rx="180" ry="30" fill="#fff" opacity=".7"/><ellipse cx="1000" cy="235" rx="110" ry="34" fill="#fff" opacity=".8"/></g>
+  <!-- 遠處屋舍 -->
+  <g fill="#e3cca0" opacity=".85">
+    <rect x="720" y="430" width="140" height="340"/><rect x="880" y="380" width="120" height="390"/><rect x="1020" y="450" width="170" height="320"/>
+    <path d="M900 380Q940 320 980 380Z"/>
+  </g>
+  <g fill="#c9ac7c" opacity=".55"><rect x="740" y="480" width="26" height="40" rx="12"/><rect x="800" y="480" width="26" height="40" rx="12"/><rect x="1060" y="500" width="30" height="46" rx="14"/></g>
+  <!-- 左邊的建築 -->
+  <rect x="0" y="140" width="740" height="780" fill="#d1ad7a"/>
+  <rect x="600" y="140" width="140" height="780" fill="#b4905f"/>
+  <rect x="0" y="126" width="750" height="28" fill="#bd9867"/>
+  <path d="M200 900V640A100 100 0 0 1 400 640V900Z" fill="#43301f"/>
+  <path d="M220 900V650A80 80 0 0 1 380 650V900Z" fill="#59402a"/>
+  <g fill="#3a2a1b"><path d="M90 380V320A40 40 0 0 1 170 320V380Z"/><path d="M290 380V320A40 40 0 0 1 370 320V380Z"/><path d="M490 380V320A40 40 0 0 1 570 320V380Z"/><path d="M90 560V500A40 40 0 0 1 170 500V560Z"/><path d="M490 560V500A40 40 0 0 1 570 500V560Z"/></g>
+  <!-- 右邊的攤位 -->
+  <rect x="1230" y="240" width="690" height="680" fill="#c6a06c"/>
+  <rect x="1230" y="240" width="60" height="680" fill="#aa8452"/>
+  <rect x="1230" y="224" width="700" height="28" fill="#b08a58"/>
+  <g class="sway" style="animation-duration:6s"><polygon points="1250,500 1850,500 1900,610 1200,610" fill="url(#aw2)" stroke="#7a3a20" stroke-width="4"/></g>
+  <rect x="1300" y="610" width="14" height="300" fill="#4e3a26"/><rect x="1790" y="610" width="14" height="300" fill="#4e3a26"/>
+  <rect x="1280" y="800" width="560" height="26" fill="#5a4129"/>
+  <g><ellipse cx="1380" cy="790" rx="70" ry="22" fill="#c98a45"/><ellipse cx="1520" cy="790" rx="70" ry="22" fill="#d9a35c"/><ellipse cx="1660" cy="790" rx="70" ry="22" fill="#8c4a2c"/><ellipse cx="1760" cy="790" rx="40" ry="20" fill="#e2c07a"/></g>
+  <!-- 晾衣繩 -->
+  <path d="M740 250Q990 330 1230 270" stroke="#5a4630" stroke-width="5" fill="none"/>
+  <g class="sway" style="animation-duration:4s"><rect x="820" y="296" width="70" height="110" fill="#f4eede"/></g>
+  <g class="sway" style="animation-duration:5s;animation-delay:-2s"><rect x="940" y="312" width="64" height="96" fill="#b5532f"/></g>
+  <g class="sway" style="animation-duration:4.5s;animation-delay:-1s"><rect x="1060" y="306" width="70" height="104" fill="#e9d9a8"/></g>
+  <!-- 棕櫚樹 -->
+  <g class="sway" style="animation-duration:6s"><path d="M1190 900Q1180 700 1200 520" stroke="#6b4a2a" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <g stroke="#4f7a3a" stroke-width="12" fill="none" stroke-linecap="round"><path d="M1200 520Q1130 470 1070 500"/><path d="M1200 520Q1150 440 1110 420"/><path d="M1200 520Q1210 430 1190 390"/><path d="M1200 520Q1270 460 1330 480"/><path d="M1200 520Q1260 420 1300 410"/></g></g>
+  <g class="bird" style="animation-duration:46s"><path class="flap" d="M0 0q14-14 28 0q14-14 28 0" stroke="#3a3040" stroke-width="3" fill="none" transform="translate(0 200)"/></g>
+  <g class="bird" style="animation-duration:62s;animation-delay:-24s"><path class="flap" d="M0 0q10-10 20 0q10-10 20 0" stroke="#3a3040" stroke-width="3" fill="none" transform="translate(0 300)"/></g>
+  <!-- 地面 -->
+  <path d="M0 900H1920V1080H0Z" fill="url(#gd2)"/>
+  <g><path d="M520 990Q490 950 515 915H585Q610 950 580 990Q590 1040 550 1050Q510 1040 520 990Z" fill="#a8734a"/><rect x="512" y="906" width="80" height="16" rx="6" fill="#8a5a36"/>
+  <path d="M700 1000Q680 972 698 950H742Q760 972 740 1000Q748 1030 720 1036Q692 1030 700 1000Z" fill="#b8825a"/></g>
+  <g stroke="#8d6a3e" stroke-opacity=".45" stroke-width="3" fill="none"><path d="M0 960H1920M0 1030H1920M240 900V960M620 900V960M1000 900V960M1400 900V960M120 960V1030M480 960V1030M860 960V1030M1240 960V1030M1640 960V1030"/></g>
+  <polygon points="0,900 740,900 700,940 0,990" fill="#000" opacity=".18"/>
+  <polygon points="1230,900 1920,900 1920,990 1260,940" fill="#000" opacity=".16"/>
+  <g data-motes="30" data-x="500,1500" data-y="500,980" data-color="#fff1c8" data-dy="-90"></g>
+  <rect width="1920" height="1080" fill="url(#vig)" opacity=".7"/>
+</svg>
+</section>
+
+<!-- 場三：大祭司家 -->
+<section class="scene" id="sc3" data-name="場三">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2058"/><stop offset="1" stop-color="#1b0e2d"/></linearGradient>
+    <radialGradient id="alc3" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#5b3585"/><stop offset="1" stop-color="#150a24"/></radialGradient>
+    <linearGradient id="floor3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#32223f"/><stop offset="1" stop-color="#0d0716"/></linearGradient>
+    <linearGradient id="col3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b7aa90"/><stop offset=".5" stop-color="#f1e7cf"/><stop offset="1" stop-color="#a99c82"/></linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d780"/><stop offset="1" stop-color="#b58627"/></linearGradient>
+    <linearGradient id="cur3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a1f6b"/><stop offset=".5" stop-color="#6e3a97"/><stop offset="1" stop-color="#4a1f6b"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall3)"/>
+  <rect y="70" width="1920" height="46" fill="url(#gold3)" opacity=".9"/>
+  <g fill="#7c5416" opacity=".55"><path d="M60 93l22-18l22 18l-22 18Z M180 93l22-18l22 18l-22 18Z M300 93l22-18l22 18l-22 18Z M420 93l22-18l22 18l-22 18Z M540 93l22-18l22 18l-22 18Z M660 93l22-18l22 18l-22 18Z M780 93l22-18l22 18l-22 18Z M900 93l22-18l22 18l-22 18Z M1020 93l22-18l22 18l-22 18Z M1140 93l22-18l22 18l-22 18Z M1260 93l22-18l22 18l-22 18Z M1380 93l22-18l22 18l-22 18Z M1500 93l22-18l22 18l-22 18Z M1620 93l22-18l22 18l-22 18Z M1740 93l22-18l22 18l-22 18Z M1860 93l22-18l22 18l-22 18Z"/></g>
+  <!-- 中央壁龕 -->
+  <path d="M560 780V340A400 400 0 0 1 1360 340V780Z" fill="url(#alc3)" stroke="url(#gold3)" stroke-width="12"/>
+  <g class="glow"><ellipse cx="960" cy="560" rx="300" ry="240" fill="#a06be0" opacity=".25"/></g>
+  <!-- 左右帷幔 -->
+  <g class="sway" style="animation-duration:7s"><path d="M0 0H430Q380 400 420 780H0Z" fill="url(#cur3)"/><path d="M80 0Q50 400 90 780M170 0Q140 400 180 780M260 0Q230 400 270 780M350 0Q320 400 360 780" stroke="#2a1040" stroke-width="8" fill="none" opacity=".55"/></g>
+  <g class="sway" style="animation-duration:8s;animation-delay:-3s"><path d="M1920 0H1490Q1540 400 1500 780H1920Z" fill="url(#cur3)"/><path d="M1840 0Q1870 400 1830 780M1750 0Q1780 400 1740 780M1660 0Q1690 400 1650 780M1570 0Q1600 400 1560 780" stroke="#2a1040" stroke-width="8" fill="none" opacity=".55"/></g>
+  <!-- 石柱 -->
+  <g><rect x="440" y="150" width="130" height="600" fill="url(#col3)"/><rect x="420" y="130" width="170" height="34" fill="url(#gold3)"/><rect x="420" y="740" width="170" height="40" fill="url(#gold3)"/>
+  <rect x="1350" y="150" width="130" height="600" fill="url(#col3)"/><rect x="1330" y="130" width="170" height="34" fill="url(#gold3)"/><rect x="1330" y="740" width="170" height="40" fill="url(#gold3)"/></g>
+  <!-- 地板 -->
+  <path d="M0 780H1920V1080H0Z" fill="url(#floor3)"/>
+  <g stroke="#caa24a" stroke-opacity=".28" stroke-width="3"><path d="M0 860H1920M0 960H1920M0 1070H1920M960 780L240 1080M960 780L600 1080M960 780L960 1080M960 780L1320 1080M960 780L1680 1080"/></g>
+  <rect x="440" y="790" width="130" height="200" fill="url(#col3)" opacity=".12"/><rect x="1350" y="790" width="130" height="200" fill="url(#col3)" opacity=".12"/>
+  <!-- 吊燈 -->
+  <g stroke="#c59a3a" stroke-width="4"><path d="M740 0V250M960 0V190M1180 0V250"/></g>
+  <g data-lamp="740,300,.9"></g><g data-lamp="960,240,1"></g><g data-lamp="1180,300,.9"></g>
+  <!-- 七枝燭台 -->
+  <g transform="translate(960 760)"><path d="M0 0V-250" stroke="url(#gold3)" stroke-width="14"/><path d="M-150 -170Q-150 -60 0 -60Q150 -60 150 -170M-100 -170Q-100 -80 0 -80Q100 -80 100 -170M-50 -170Q-50 -100 0 -100Q50 -100 50 -170" stroke="url(#gold3)" stroke-width="10" fill="none"/>
+  <rect x="-70" y="0" width="140" height="22" rx="6" fill="url(#gold3)"/>
+  <circle cx="-150" cy="-184" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame" d="M-150 -176C-158 -188 -155 -200 -150 -218C-145 -200 -142 -188 -150 -176Z" fill="#ffc15a"/><circle cx="-100" cy="-184" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame f2" d="M-100 -176C-108 -188 -105 -200 -100 -218C-95 -200 -92 -188 -100 -176Z" fill="#ffc15a"/><circle cx="-50" cy="-184" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame" d="M-50 -176C-58 -188 -55 -200 -50 -218C-45 -200 -42 -188 -50 -176Z" fill="#ffc15a"/><circle cx="0" cy="-264" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame f2" d="M0 -256C-8 -268 -5 -280 0 -298C5 -280 8 -268 0 -256Z" fill="#ffc15a"/><circle cx="50" cy="-184" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame" d="M50 -176C42 -188 45 -200 50 -218C55 -200 58 -188 50 -176Z" fill="#ffc15a"/><circle cx="100" cy="-184" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame f2" d="M100 -176C92 -188 95 -200 100 -218C105 -200 108 -188 100 -176Z" fill="#ffc15a"/><circle cx="150" cy="-184" r="46" fill="url(#lampGlow)" class="glow"/><path class="flame" d="M150 -176C142 -188 145 -200 150 -218C155 -200 158 -188 150 -176Z" fill="#ffc15a"/></g>
+  <g fill="#cdb7e6"><ellipse class="smoke" cx="640" cy="760" rx="18" ry="30" style="--sx:30px"/><ellipse class="smoke" cx="640" cy="760" rx="16" ry="26" style="--sx:-20px;animation-delay:-3s"/><ellipse class="smoke" cx="1280" cy="760" rx="18" ry="30" style="--sx:-30px;animation-delay:-1.5s"/><ellipse class="smoke" cx="1280" cy="760" rx="16" ry="26" style="--sx:20px;animation-delay:-4.5s"/></g>
+  <rect x="610" y="760" width="60" height="30" rx="8" fill="#b58627"/><rect x="1250" y="760" width="60" height="30" rx="8" fill="#b58627"/>
+  <g data-motes="30" data-x="560,1360" data-y="260,900" data-color="#f6dc92" data-dy="-80"></g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
+</section>
+
+<!-- 場四：沙漠道路，晴空（第二步出現木牌） -->
+<section class="scene" id="sc4" data-name="場四">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fe6"/><stop offset=".55" stop-color="#9fd6fa"/><stop offset="1" stop-color="#f3f0d9"/></linearGradient>
+    <linearGradient id="road4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9bd8c"/><stop offset="1" stop-color="#b48d57"/></linearGradient>
+    <radialGradient id="sun4"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".2" stop-color="#fffbe0" stop-opacity=".7"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wood4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4955b"/><stop offset="1" stop-color="#a47541"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky4)"/>
+  <circle cx="1400" cy="170" r="380" fill="url(#sun4)"/>
+  <g class="cloud" style="animation-duration:120s;animation-delay:-20s"><ellipse cx="260" cy="190" rx="170" ry="34" fill="#fff" opacity=".9"/><ellipse cx="360" cy="168" rx="110" ry="38" fill="#fff"/><ellipse cx="190" cy="178" rx="90" ry="28" fill="#fff"/></g>
+  <g class="cloud" style="animation-duration:170s;animation-delay:-110s"><ellipse cx="700" cy="320" rx="200" ry="28" fill="#fff" opacity=".75"/><ellipse cx="800" cy="304" rx="120" ry="32" fill="#fff" opacity=".85"/></g>
+  <g class="cloud" style="animation-duration:140s;animation-delay:-60s"><ellipse cx="1200" cy="120" rx="130" ry="24" fill="#fff" opacity=".7"/></g>
+  <!-- 遠方：山與大馬士革（熱浪） -->
+  <g class="heat">
+    <path d="M0 640L180 560L320 610L520 540L720 612L930 570L1160 620L1400 560L1620 616L1780 578L1920 620V660H0Z" fill="#cdb998" opacity=".7"/>
+    <g fill="#e6d4ae"><rect x="1040" y="590" width="60" height="50"/><rect x="1110" y="575" width="70" height="65"/><rect x="1190" y="595" width="55" height="45"/><rect x="1255" y="585" width="80" height="55"/><path d="M1110 575Q1145 540 1180 575Z"/><path d="M1255 585Q1295 548 1335 585Z"/><rect x="1175" y="548" width="8" height="30"/></g>
+    <g fill="#738f4c"><ellipse cx="1000" cy="632" rx="34" ry="16"/><ellipse cx="1350" cy="634" rx="40" ry="16"/><ellipse cx="1385" cy="630" rx="24" ry="13"/></g>
+  </g>
+  <!-- 沙丘 -->
+  <path d="M0 650Q300 610 620 650T1300 650T1920 640V760H0Z" fill="#e2c389"/>
+  <path d="M0 700Q380 640 800 700T1560 690T1920 700V820H0Z" fill="#d6b274"/>
+  <!-- 道路 -->
+  <polygon points="940,640 1000,640 1500,1080 420,1080" fill="url(#road4)"/>
+  <g stroke="#9b7746" stroke-opacity=".5" stroke-width="5" fill="none"><path d="M955 650L690 1080M985 650L1230 1080"/></g>
+  <path d="M0 780Q420 730 900 790T1920 770V1080H0Z" fill="#c89d5a"/>
+  <polygon points="940,640 1000,640 1500,1080 420,1080" fill="url(#road4)" opacity=".55"/>
+  <g class="bird" style="animation-duration:70s;animation-delay:-20s"><path class="flap" d="M0 0q16-16 32 0q16-16 32 0" stroke="#4a4a56" stroke-width="3" fill="none" transform="translate(0 280)"/></g>
+  <g class="bird" style="animation-duration:90s;animation-delay:-55s"><path class="flap" d="M0 0q12-12 24 0q12-12 24 0" stroke="#4a4a56" stroke-width="3" fill="none" transform="translate(0 380)"/></g>
+  <g class="roll"><g transform="translate(0 940)"><circle r="34" fill="none" stroke="#8a6a43" stroke-width="4"/><path d="M-30 -10Q0 -30 30 -10M-34 8Q0 -10 34 8M-20 26Q0 12 22 28M-10 -32Q0 0 -6 33M12 -33Q4 0 14 32" stroke="#8a6a43" stroke-width="3" fill="none"/></g></g>
+  <g class="drift-r" opacity=".35"><ellipse cx="700" cy="850" rx="300" ry="26" fill="#fff0c8" opacity=".5"/><ellipse cx="1500" cy="900" rx="360" ry="30" fill="#fff0c8" opacity=".4"/></g>
+  <!-- 前景 -->
+  <g fill="#8a6a43"><ellipse cx="260" cy="960" rx="120" ry="40"/><ellipse cx="340" cy="935" rx="70" ry="30"/><ellipse cx="1640" cy="990" rx="150" ry="44"/></g>
+  <g stroke="#6d5a2f" stroke-width="5" fill="none" stroke-linecap="round"><path d="M110 1000Q130 940 150 900M130 1000Q160 950 200 930M120 1000Q100 960 70 940"/><path d="M1790 960Q1810 900 1830 870M1810 960Q1840 920 1880 900"/></g>
+  <!-- 木牌：前方請迴轉（第二步） -->
+  <g class="sign">
+    <ellipse cx="1530" cy="880" rx="120" ry="16" fill="#000" opacity=".22"/>
+    <rect x="1512" y="560" width="30" height="320" fill="#6a4527"/>
+    <g class="board">
+      <rect x="1220" y="400" width="620" height="200" rx="14" fill="url(#wood4)" stroke="#5b3a20" stroke-width="12"/>
+      <path d="M1240 450H1820M1240 500H1820M1240 550H1820" stroke="#8b5f33" stroke-opacity=".35" stroke-width="3"/>
+      <circle cx="1250" cy="430" r="7" fill="#4b3018"/><circle cx="1810" cy="430" r="7" fill="#4b3018"/><circle cx="1250" cy="570" r="7" fill="#4b3018"/><circle cx="1810" cy="570" r="7" fill="#4b3018"/>
+      <text x="1530" y="526" text-anchor="middle" font-size="108" font-weight="900" fill="#2b1809" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif">前方請迴轉</text>
+    </g>
+  </g>
+  <g data-motes="20" data-x="300,1700" data-y="760,1040" data-color="#f5e2b0" data-dy="-60"></g>
+</svg>
+</section>
+
+<!-- 場五：大馬士革，夜晚的室內 -->
+<section class="scene" id="sc5" data-name="場五">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2244"/><stop offset="1" stop-color="#0b0f22"/></linearGradient>
+    <linearGradient id="nsky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset="1" stop-color="#27386e"/></linearGradient>
+    <linearGradient id="moon5" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c4ff" stop-opacity=".32"/><stop offset="1" stop-color="#a9c4ff" stop-opacity="0"/></linearGradient>
+    <clipPath id="win5"><path d="M1260 640V400A150 150 0 0 1 1560 400V640Z"/></clipPath>
+    <pattern id="rug5" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#6b2f2f"/><path d="M0 20L30 0L60 20L30 40Z" fill="#c9a45a" opacity=".8"/></pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall5)"/>
+  <g stroke="#0a0e1e" stroke-opacity=".5" stroke-width="3" fill="none"><path d="M0 200H1920M0 400H1920M0 600H1920M0 800H1920"/></g>
+  <g clip-path="url(#win5)"><rect x="1260" y="240" width="300" height="410" fill="url(#nsky5)"/><g data-stars="30" data-x="1260,1560" data-y="250,600"></g><circle cx="1450" cy="360" r="46" fill="#e8efff"/><circle cx="1470" cy="348" r="44" fill="#1b2a58"/></g>
+  <path d="M1260 640V400A150 150 0 0 1 1560 400V640" stroke="#0a0e1e" stroke-width="20" fill="none"/>
+  <path d="M1410 250V640M1260 450H1560" stroke="#0a0e1e" stroke-width="10"/>
+  <polygon points="1280,660 1540,660 1500,1080 900,1080" fill="url(#moon5)" class="breathe"/>
+  <!-- 地板與地毯 -->
+  <path d="M0 800H1920V1080H0Z" fill="#161426"/>
+  <path d="M0 800H1920" stroke="#0a0814" stroke-width="8"/>
+  <polygon points="280,900 940,900 990,1020 230,1020" fill="url(#rug5)"/>
+  <polygon points="280,900 940,900 990,1020 230,1020" fill="#000" opacity=".25"/>
+  <!-- 壁龕與油燈 -->
+  <path d="M470 700V560A90 90 0 0 1 650 560V700Z" fill="#0b0d1a"/>
+  <rect x="440" y="700" width="240" height="26" fill="#2b2233"/>
+  <g data-lamp="560,650,1.1"></g>
+  <ellipse class="smoke" cx="560" cy="580" rx="10" ry="18" fill="#9aa6c8" style="--sx:14px"/><ellipse class="smoke" cx="560" cy="580" rx="9" ry="16" fill="#9aa6c8" style="--sx:-10px;animation-delay:-3s"/>
+  <path d="M1000 860Q1180 820 1380 870V930Q1180 980 1000 940Z" fill="#2a2548"/><path d="M1010 872Q1180 830 1370 880" stroke="#3a3560" stroke-width="6" fill="none"/>
+  <ellipse cx="1130" cy="850" rx="70" ry="24" fill="#3a3560"/>
+  <path d="M1560 880Q1535 850 1555 820H1615Q1635 850 1612 880Q1620 930 1585 938Q1550 930 1560 880Z" fill="#2c2540"/>
+  <g data-motes="24" data-x="300,900" data-y="500,880" data-color="#ffd9a0" data-dy="-70"></g>
+  <rect x="960" width="960" height="1080" fill="#1b3a8a" opacity=".1"/>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
+</section>
+
+<!-- 場六：室內，簡單的房間 -->
+<section class="scene" id="sc6" data-name="場六">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadfc8"/><stop offset="1" stop-color="#cdbf9f"/></linearGradient>
+    <linearGradient id="beam6" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cf" stop-opacity=".75"/><stop offset="1" stop-color="#fff4cf" stop-opacity="0"/></linearGradient>
+    <linearGradient id="glass6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffe7a8"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall6)"/>
+  <rect y="760" width="1920" height="320" fill="#9b7b53"/>
+  <rect y="740" width="1920" height="26" fill="#7d6040"/>
+  <g stroke="#6f5434" stroke-opacity=".4" stroke-width="3"><path d="M0 850H1920M0 950H1920M0 1040H1920"/></g>
+  <rect x="180" y="250" width="240" height="500" fill="#6b4a2e" stroke="#4a321e" stroke-width="12"/>
+  <path d="M260 250V750M340 250V750" stroke="#4a321e" stroke-width="5"/><circle cx="385" cy="520" r="11" fill="#d9b05a"/>
+  <rect x="1220" y="250" width="340" height="400" fill="#5a3f27"/>
+  <rect x="1240" y="270" width="300" height="360" fill="url(#glass6)"/>
+  <path d="M1390 270V630M1240 450H1540" stroke="#5a3f27" stroke-width="10"/>
+  <rect x="1200" y="650" width="380" height="26" fill="#4d3622"/>
+  <polygon points="1240,650 1540,650 1180,1080 480,1080" fill="url(#beam6)" class="dawn"/>
+  <g data-motes="40" data-x="600,1450" data-y="600,1050" data-color="#fff6d8" data-dy="-110"></g>
+  <polygon points="1100,880 1500,880 1600,1000 1000,1000" fill="#fff4cf" opacity=".28" class="dawn"/>
+  <path d="M830 840Q790 800 820 760H900Q930 800 890 840Q900 900 860 910Q820 900 830 840Z" fill="#a06b43"/>
+  <rect x="820" y="750" width="80" height="18" rx="6" fill="#8a5933"/>
+  <rect x="1480" y="780" width="200" height="30" rx="6" fill="#6e4d30"/><rect x="1500" y="810" width="20" height="70" fill="#6e4d30"/><rect x="1640" y="810" width="20" height="70" fill="#6e4d30"/>
+  <rect x="500" y="830" width="180" height="40" rx="20" fill="#e5d6b6" stroke="#b8a37a" stroke-width="4"/>
+  <rect width="1920" height="1080" fill="url(#vig)" opacity=".5"/>
+</svg>
+</section>
+
+<!-- 場七：室內，桌上有餅 -->
+<section class="scene" id="sc7" data-name="場七">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c5c36"/><stop offset="1" stop-color="#4c2d19"/></linearGradient>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3566"/><stop offset="1" stop-color="#f0a867"/></linearGradient>
+    <clipPath id="win7"><path d="M200 620V380A110 110 0 0 1 420 380V620Z"/></clipPath>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall7)"/>
+  <g stroke="#2f1a0d" stroke-opacity=".28" stroke-width="3" fill="none"><path d="M0 180H1920M0 340H1920M0 500H1920M0 660H1920"/></g>
+  <g clip-path="url(#win7)"><rect x="200" y="260" width="220" height="360" fill="url(#sky7)"/><circle cx="310" cy="540" r="40" fill="#ffe2a6" opacity=".9"/></g>
+  <path d="M200 620V380A110 110 0 0 1 420 380V620" stroke="#2b1a0e" stroke-width="18" fill="none"/>
+  <path d="M310 270V620M200 440H420" stroke="#2b1a0e" stroke-width="9"/>
+  <path d="M1500 640V420A150 150 0 0 1 1800 420V640Z" fill="#2c180c"/>
+  <path d="M1520 640V430A130 130 0 0 1 1780 430V640Z" fill="#3b2213"/>
+  <g class="glow"><ellipse cx="1650" cy="560" rx="150" ry="120" fill="#ff9f45" opacity=".16"/></g>
+  <path d="M0 900H1920V1080H0Z" fill="#3a2316"/>
+  <path d="M0 900H1920M0 990H1920" stroke="#1f1109" stroke-opacity=".6" stroke-width="6"/>
+  <!-- 桌子 -->
+  <rect x="420" y="730" width="1080" height="34" rx="8" fill="#6a4528"/>
+  <path d="M440 764H1480V900H440Z" fill="#efe4cc"/>
+  <path d="M560 764V900M720 764V900M900 764V900M1100 764V900M1260 764V900M1360 764V900" stroke="#c7b894" stroke-width="5" opacity=".7"/>
+  <rect x="460" y="900" width="26" height="130" fill="#4f321d"/><rect x="1434" y="900" width="26" height="130" fill="#4f321d"/>
+  <!-- 餅 -->
+  <g><ellipse cx="800" cy="716" rx="100" ry="22" fill="#d9a75a" stroke="#9a6d2e" stroke-width="4"/><ellipse cx="808" cy="694" rx="92" ry="20" fill="#e5b868" stroke="#9a6d2e" stroke-width="4"/><ellipse cx="796" cy="674" rx="86" ry="18" fill="#efc479" stroke="#9a6d2e" stroke-width="4"/></g>
+  <g><path d="M1000 724Q1000 650 1090 650Q1180 650 1180 724Z" fill="#a9763c" stroke="#6d4a24" stroke-width="4"/><ellipse cx="1050" cy="654" rx="46" ry="16" fill="#e0b266"/><ellipse cx="1120" cy="650" rx="46" ry="16" fill="#d9a85c"/></g>
+  <g><rect x="1260" y="680" width="56" height="48" rx="8" fill="#9c6a45" stroke="#5e3e24" stroke-width="3"/><rect x="1340" y="680" width="56" height="48" rx="8" fill="#9c6a45" stroke="#5e3e24" stroke-width="3"/><path d="M620 730Q590 690 610 640H680Q700 690 670 730Z" fill="#b07a4c" stroke="#5e3e24" stroke-width="3"/></g>
+  <g data-lamp="520,690,.8"></g><g data-lamp="1420,690,.8"></g>
+  <g fill="#fff4dc"><ellipse class="smoke" cx="800" cy="640" rx="22" ry="34" style="--sx:16px"/><ellipse class="smoke" cx="840" cy="640" rx="20" ry="30" style="--sx:-14px;animation-delay:-2.5s"/><ellipse class="smoke" cx="1090" cy="620" rx="20" ry="30" style="--sx:12px;animation-delay:-4s"/></g>
+  <g data-motes="22" data-x="500,1450" data-y="300,700" data-color="#ffd9a0" data-dy="-70"></g>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
+</section>
+
+<!-- 場八：會堂 -->
+<section class="scene" id="sc8" data-name="場八">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wall8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4be96"/><stop offset="1" stop-color="#a68c62"/></linearGradient>
+    <linearGradient id="col8" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a99572"/><stop offset=".5" stop-color="#e8d8b4"/><stop offset="1" stop-color="#9c8864"/></linearGradient>
+    <linearGradient id="floor8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d6a49"/><stop offset="1" stop-color="#4f402a"/></linearGradient>
+    <linearGradient id="win8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#f3d78d"/></linearGradient>
+    <linearGradient id="beam8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c0" stop-opacity=".45"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cur8" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f3f80"/><stop offset=".5" stop-color="#3a63b3"/><stop offset="1" stop-color="#1f3f80"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#wall8)"/>
+  <g stroke="#7d6844" stroke-opacity=".3" stroke-width="3" fill="none"><path d="M0 140H1920M0 280H1920M0 420H1920M0 560H1920"/></g>
+  <!-- 高窗與光束 -->
+  <g fill="url(#win8)"><path d="M880 380V200A80 80 0 0 1 1040 200V380Z"/><path d="M480 400V240A70 70 0 0 1 620 240V400Z"/><path d="M1300 400V240A70 70 0 0 1 1440 240V400Z"/></g>
+  <g stroke="#6b5836" stroke-width="10" fill="none"><path d="M880 380V200A80 80 0 0 1 1040 200V380Z"/><path d="M480 400V240A70 70 0 0 1 620 240V400Z"/><path d="M1300 400V240A70 70 0 0 1 1440 240V400Z"/></g>
+  <g class="breathe"><polygon points="880,380 1040,380 1180,900 740,900" fill="url(#beam8)"/><polygon points="480,400 620,400 760,900 400,900" fill="url(#beam8)" opacity=".7"/><polygon points="1300,400 1440,400 1560,900 1180,900" fill="url(#beam8)" opacity=".7"/></g>
+  <!-- 約櫃（聖經櫃）與帷幔 -->
+  <rect x="800" y="440" width="320" height="260" fill="#5b4527"/>
+  <path d="M820 700V500A140 140 0 0 1 1100 500V700Z" fill="url(#cur8)"/>
+  <path d="M900 700V470M960 700V460M1020 700V470" stroke="#16306a" stroke-width="6" opacity=".6"/>
+  <path d="M820 520H1100" stroke="#d9b24a" stroke-width="10"/>
+  <rect x="780" y="690" width="360" height="26" fill="#3f2f18"/>
+  <g data-lamp="960,400,.6"></g>
+  <g stroke="#6b5836" stroke-width="4"><path d="M600 0V180M1320 0V180M960 0V120"/></g>
+  <g data-lamp="600,230,.7"></g><g data-lamp="1320,230,.7"></g>
+  <g><rect x="1020" y="620" width="70" height="90" fill="#6a4a2b"/><polygon points="1000,610 1110,610 1090,580 1020,580" fill="#7b5733"/><rect x="1030" y="566" width="50" height="16" rx="8" fill="#e8d6a6" stroke="#a88b52" stroke-width="3"/></g>
+  <!-- 地板 -->
+  <path d="M0 700H1920V1080H0Z" fill="url(#floor8)"/>
+  <g stroke="#2e2414" stroke-opacity=".4" stroke-width="3" fill="none"><path d="M0 760H1920M0 830H1920M0 920H1920M0 1040H1920M960 700L-300 1080M960 700L100 1080M960 700L520 1080M960 700L960 1080M960 700L1400 1080M960 700L1820 1080M960 700L2220 1080"/></g>
+  <!-- 長椅 -->
+  <polygon points="40,880 520,780 520,830 40,940" fill="#6a4a2b"/><polygon points="40,940 520,830 520,860 40,980" fill="#4f351d"/>
+  <polygon points="1880,880 1400,780 1400,830 1880,940" fill="#6a4a2b"/><polygon points="1880,940 1400,830 1400,860 1880,980" fill="#4f351d"/>
+  <!-- 石柱 -->
+  <g>
+    <rect x="690" y="200" width="70" height="460" fill="url(#col8)"/><rect x="1160" y="200" width="70" height="460" fill="url(#col8)"/>
+    <rect x="460" y="120" width="100" height="580" fill="url(#col8)"/><rect x="1360" y="120" width="100" height="580" fill="url(#col8)"/>
+    <rect x="200" y="0" width="160" height="780" fill="url(#col8)"/><rect x="1560" y="0" width="160" height="780" fill="url(#col8)"/>
+    <rect x="180" y="760" width="200" height="40" fill="#8b7752"/><rect x="1540" y="760" width="200" height="40" fill="#8b7752"/>
+    <rect x="440" y="690" width="140" height="26" fill="#8b7752"/><rect x="1340" y="690" width="140" height="26" fill="#8b7752"/>
+  </g>
+  <g data-motes="36" data-x="560,1360" data-y="400,900" data-color="#fff1c6" data-dy="-100"></g>
+  <rect width="1920" height="1080" fill="url(#vig)" opacity=".8"/>
+</svg>
+</section>
+
+<!-- 場九：暖黃色與馬槽的剪影 -->
+<section class="scene" id="sc9" data-name="場九">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe49a"/><stop offset=".5" stop-color="#ffbf5a"/><stop offset="1" stop-color="#e7782f"/></linearGradient>
+    <radialGradient id="starGlow"><stop offset="0" stop-color="#fffbe6" stop-opacity="1"/><stop offset=".25" stop-color="#fff1b0" stop-opacity=".6"/><stop offset="1" stop-color="#fff1b0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".65"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky9)"/>
+  <g class="kb">
+    <circle cx="960" cy="240" r="520" fill="url(#starGlow)" class="starpulse" opacity=".8"/>
+    <g class="rays" style="transform-origin:960px 240px"><g fill="#fffbe6" opacity=".35"><polygon points="960,240 940,-200 980,-200"/><polygon points="960,240 1400,60 1420,100"/><polygon points="960,240 1400,420 1380,460"/><polygon points="960,240 520,60 500,100"/><polygon points="960,240 520,420 540,460"/><polygon points="960,240 940,680 980,680"/></g></g>
+    <polygon points="960,240 1080,990 840,990" fill="url(#beam9)" class="breathe"/>
+    <polygon class="starpulse" points="960,150 978,214 1040,214 990,252 1008,314 960,276 912,314 930,252 880,214 942,214" fill="#fffdf0"/>
+    <!-- 剪影：丘陵、馬廄、馬槽 -->
+    <path d="M0 880Q300 800 560 850T1000 860T1500 830T1920 870V1080H0Z" fill="#4a2810"/>
+    <g fill="#2a1508">
+      <path d="M0 960Q400 900 800 940T1500 930T1920 950V1080H0Z"/>
+      <rect x="590" y="560" width="26" height="400"/><rect x="1304" y="560" width="26" height="400"/>
+      <polygon points="520,580 960,470 1400,580 1400,610 960,505 520,612"/>
+      <polygon points="560,590 960,500 1360,590 1360,610 960,520 560,612"/>
+      <path d="M800 910L840 850H1080L1120 910Z"/><path d="M830 910L920 970M1090 910L1000 970M920 910L1000 970M1000 910L920 970" stroke="#2a1508" stroke-width="14"/>
+      <path d="M850 850Q930 820 1060 850" stroke="#7a4a1c" stroke-width="10" fill="none"/>
+    </g>
+    <path d="M860 848Q920 826 1050 846M880 858Q950 834 1030 856" stroke="#c98a3c" stroke-width="6" fill="none" opacity=".8"/>
+    <g fill="#2a1508"><g transform="translate(300 930)"><ellipse rx="40" ry="26"/><circle cx="-42" cy="-6" r="14"/><rect x="-24" y="18" width="6" height="22"/><rect x="14" y="18" width="6" height="22"/></g>
+    <g transform="translate(420 950) scale(.8)"><ellipse rx="40" ry="26"/><circle cx="-42" cy="-6" r="14"/><rect x="-24" y="18" width="6" height="22"/><rect x="14" y="18" width="6" height="22"/></g>
+    <g transform="translate(1560 940) scale(.9)"><ellipse rx="40" ry="26"/><circle cx="42" cy="-6" r="14"/><rect x="-24" y="18" width="6" height="22"/><rect x="14" y="18" width="6" height="22"/></g>
+    <g transform="translate(1700 960) scale(.75)"><ellipse rx="40" ry="26"/><circle cx="42" cy="-6" r="14"/><rect x="-24" y="18" width="6" height="22"/><rect x="14" y="18" width="6" height="22"/></g></g>
+  </g>
+  <g data-motes="40" data-x="400,1500" data-y="500,1000" data-color="#fff3c4" data-dy="-200"></g>
+  <rect width="1920" height="1080" fill="url(#vig)" opacity=".4"/>
+</svg>
+</section>
+
+<div id="grain"><svg preserveAspectRatio="none"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gr)"/></svg></div>
+<div id="blackout"></div>
+</div>
+
+<div id="hud">
+  <div class="pill"><div id="label"></div><div id="dots" role="tablist" aria-label="場景"></div></div>
+  <div class="pill btns">
+    <button id="bPrev" type="button">← 上一步</button>
+    <button id="bNext" type="button">下一步 →</button>
+    <button id="bBlack" type="button">黑場 (B)</button>
+    <button id="bFull" type="button">全螢幕 (F)</button>
+  </div>
+  <div class="pill" id="keys">← → / 空白鍵 換場　0–9 直接跳場　B 黑場　F 全螢幕　H 隱藏這個操作列</div>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  var R=rng(20261219);
+  function rand(a,b){return a+(b-a)*R()}
+  function el(n,attrs,parent){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+  function range(s,d){return (s||d).split(',').map(Number)}
+
+  document.querySelectorAll('[data-stars]').forEach(function(g){
+    var n=+g.dataset.stars,x=range(g.dataset.x,'0,1920'),y=range(g.dataset.y,'0,700');
+    for(var i=0;i<n;i++){var c=el('circle',{cx:rand(x[0],x[1]).toFixed(0),cy:rand(y[0],y[1]).toFixed(0),r:rand(.7,2.4).toFixed(1),fill:'#fff','class':'tw'},g);c.style.animationDelay=(-rand(0,5)).toFixed(1)+'s';c.style.animationDuration=rand(2,5).toFixed(1)+'s'}
+  });
+  document.querySelectorAll('[data-motes]').forEach(function(g){
+    var n=+g.dataset.motes,x=range(g.dataset.x,'0,1920'),y=range(g.dataset.y,'0,1080'),col=g.dataset.color||'#fff',dy=+(g.dataset.dy||-100);
+    for(var i=0;i<n;i++){var c=el('circle',{cx:rand(x[0],x[1]).toFixed(0),cy:rand(y[0],y[1]).toFixed(0),r:rand(1.6,4.6).toFixed(1),fill:col,'class':'mote'},g);
+      c.style.setProperty('--dx',rand(-60,60).toFixed(0)+'px');c.style.setProperty('--dy',(dy*rand(.6,1.3)).toFixed(0)+'px');
+      c.style.animationDuration=rand(9,20).toFixed(1)+'s';c.style.animationDelay=(-rand(0,20)).toFixed(1)+'s'}
+  });
+  document.querySelectorAll('[data-lamp]').forEach(function(g){
+    var p=g.dataset.lamp.split(',').map(Number);
+    g.setAttribute('transform','translate('+p[0]+' '+p[1]+') scale('+p[2]+')');
+    el('circle',{r:320,fill:'url(#lampGlow)','class':'glow'},g);
+    el('path',{d:'M-46 30Q0 78 46 30Z',fill:'#3b2a1b'},g);
+    el('path',{d:'M-46 30H46',stroke:'#6b4d2e','stroke-width':6},g);
+    el('path',{'class':'flame',d:'M0 26C-18 6-10-16 0-50C10-16 18 6 0 26Z',fill:'#ffb94d'},g);
+    el('path',{'class':'flame f2',d:'M0 24C-9 10-5-4 0-26C5-4 9 10 0 24Z',fill:'#fff1b8'},g);
+  });
+
+  var META=[
+    {n:'序',t:'夜空，一道微光',steps:1},
+    {n:'場一',t:'耶路撒冷書房',steps:1},
+    {n:'場二',t:'街頭',steps:1},
+    {n:'場三',t:'大祭司家',steps:1},
+    {n:'場四',t:'沙漠道路，晴空',steps:2,cue2:'第 2 步：出現木牌「前方請迴轉」'},
+    {n:'場五',t:'大馬士革，夜晚的室內',steps:1},
+    {n:'場六',t:'室內，簡單的房間',steps:1},
+    {n:'場七',t:'室內，桌上有餅',steps:1},
+    {n:'場八',t:'會堂',steps:1},
+    {n:'場九',t:'暖黃光與馬槽的剪影',steps:1}
+  ];
+  var scenes=META.map(function(m,i){return document.getElementById('sc'+i)});
+  var label=document.getElementById('label'),dots=document.getElementById('dots'),hud=document.getElementById('hud'),black=document.getElementById('blackout');
+  var idx=0,step=1,isBlack=false,hudOn=true,hideTimer=null;
+
+  META.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',m.n+' '+m.t);b.addEventListener('click',function(){go(i,1)});dots.appendChild(b)});
+
+  function paint(){
+    scenes.forEach(function(s,k){s.classList.toggle('active',k===idx);s.classList.toggle('step2',k===idx&&step>=2)});
+    var m=META[idx];
+    label.innerHTML=m.n+'｜'+m.t+' <span style="color:#9aa0b4">('+(idx+1)+'/'+META.length+')</span>'+(m.steps>1?'<small>'+(step>=2?m.cue2+'（再按一次進入下一場）':'按 → 出現木牌：'+m.cue2.replace('第 2 步：',''))+'</small>':'');
+    Array.prototype.forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===idx)});
+    try{history.replaceState(null,'','#scene-'+idx)}catch(e){}
+  }
+  function go(i,s){idx=Math.max(0,Math.min(META.length-1,i));step=s;paint();poke()}
+  function next(){if(step<META[idx].steps){step++;paint()}else if(idx<META.length-1){idx++;step=1;paint()}poke()}
+  function prev(){if(step>1){step--;paint()}else if(idx>0){idx--;step=META[idx].steps;paint()}poke()}
+  function toggleBlack(){isBlack=!isBlack;black.classList.toggle('on',isBlack);poke()}
+  function full(){try{var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen()}else if(d.requestFullscreen){d.requestFullscreen()}}catch(e){}poke()}
+  function poke(){if(!hudOn)return;hud.classList.remove('hide');clearTimeout(hideTimer);hideTimer=setTimeout(function(){hud.classList.add('hide')},4500)}
+
+  document.getElementById('bNext').addEventListener('click',next);
+  document.getElementById('bPrev').addEventListener('click',prev);
+  document.getElementById('bBlack').addEventListener('click',toggleBlack);
+  document.getElementById('bFull').addEventListener('click',full);
+  document.addEventListener('mousemove',poke);
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
+    else if(/^[0-9]$/.test(k)){go(+k,1)}
+    else if(k==='b'||k==='B'||k==='.'){toggleBlack()}
+    else if(k==='f'||k==='F'){full()}
+    else if(k==='h'||k==='H'){hudOn=!hudOn;if(hudOn){poke()}else{hud.classList.add('hide')}}
+  });
+  window.addEventListener('hashchange',function(){var m=/^#scene-(\d)$/.exec(location.hash);if(m&&+m[1]!==idx)go(+m[1],1)});
+  var m0=/^#scene-(\d)$/.exec(location.hash);
+  if(m0){idx=+m0[1]}
+  paint();poke();
+})();
+</script>
+</body>
+</html>
